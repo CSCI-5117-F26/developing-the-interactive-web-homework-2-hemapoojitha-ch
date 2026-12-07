@@ -1,2 +1,41 @@
+<script>
+	import { enhance } from '$app/forms';
+
+	let { data, form } = $props();
+</script>
+
+<svelte:head>
+	<title>My Todos</title>
+</svelte:head>
+
 <h2>My Todos</h2>
-<p>yet To-do :</p>
+
+<form method="POST" action="?/create" use:enhance class="add">
+	<input type="text" name="text" placeholder="What do you need to do?" required />
+	<button type="submit">Add</button>
+</form>
+{#if form?.error}
+	<p class="error">{form.error}</p>
+{/if}
+
+{#if data.todos.length === 0}
+	<p class="empty">Nothing to do right now!</p>
+{:else}
+	<ul class="list">
+		{#each data.todos as todo (todo.id)}
+			<li>
+				<form method="POST" action="?/done" use:enhance>
+					<input type="hidden" name="id" value={todo.id} />
+					<input
+						type="checkbox"
+						title="Mark as done"
+						onchange={(e) => e.currentTarget.form?.requestSubmit()}
+					/>
+				</form>
+				<a href="/todo/{todo.id}" class="preview">{todo.text}</a>
+			</li>
+		{/each}
+	</ul>
+{/if}
+
+<p><a href="/done">See done todos →</a></p>

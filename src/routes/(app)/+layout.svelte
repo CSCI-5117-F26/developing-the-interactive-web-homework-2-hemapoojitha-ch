@@ -13,6 +13,8 @@
 
 <nav>
 	<strong>#To-Do App</strong>
+	<a href="/todos">Todos</a>
+	<a href="/done">Done</a>
 	<span>{data.user.name ?? data.user.email}</span>
 	<button onclick={logout}>Log out</button>
 </nav>
