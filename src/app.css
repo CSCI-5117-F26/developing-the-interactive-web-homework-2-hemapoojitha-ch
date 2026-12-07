@@ -1,0 +1,109 @@
+body {
+	font-family: system-ui, sans-serif;
+	max-width: 700px;
+	margin: 0 auto;
+	padding: 1rem;
+	color: #222;
+}
+
+nav {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	padding-bottom: 0.75rem;
+	border-bottom: 1px solid #ddd;
+}
+
+nav span {
+	margin-left: auto;
+	color: #666;
+}
+
+a {
+	color: #db4c3f;
+}
+
+button {
+	cursor: pointer;
+}
+
+/* add todo form */
+.add {
+	display: flex;
+	gap: 0.5rem;
+}
+
+.add input {
+	flex: 1;
+	padding: 0.5rem;
+}
+
+/* todo lists */
+.list {
+	list-style: none;
+	padding: 0;
+}
+
+.list li {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	padding: 0.6rem 0;
+	border-bottom: 1px solid #eee;
+}
+
+/* one line preview */
+.preview {
+	flex: 1;
+	min-width: 0;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	color: #222;
+	text-decoration: none;
+}
+
+.preview:hover {
+	text-decoration: underline;
+}
+
+/* done page */
+.list.done .preview {
+	text-decoration: line-through;
+	color: #999;
+}
+
+.check {
+	color: green;
+}
+
+/* edit page */
+textarea {
+	width: 100%;
+	box-sizing: border-box;
+	padding: 0.5rem;
+	font: inherit;
+}
+
+.buttons {
+	display: flex;
+	gap: 0.5rem;
+	margin-top: 0.5rem;
+}
+
+.error {
+	color: #c00;
+}
+
+.saved {
+	color: green;
+}
+
+.empty {
+	color: #888;
+}
+
+.error-page {
+	text-align: center;
+	margin-top: 4rem;
+}
