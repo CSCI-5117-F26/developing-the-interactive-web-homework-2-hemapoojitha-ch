@@ -146,6 +146,18 @@ export async function setTodoDone(userId, id, done) {
 	return result.matchedCount === 1;
 }
 
+// delete a done todo 
+/**
+ * @param {string} userId
+ * @param {string} id
+ */
+export async function deleteDoneTodo(userId, id) {
+	const _id = toObjectId(id);
+	if (!_id) return false;
+	const result = await todos.deleteOne({ _id, userId, done: true });
+	return result.deletedCount === 1;
+}
+
 // change a todo's category 
 /**
  * @param {string} userId
