@@ -8,7 +8,7 @@
 	<title>My Todos</title>
 </svelte:head>
 
-<h2>My Todos</h2>
+<h2>My Todos <span class="count">({data.todos.length})</span></h2>
 
 <form method="POST" action="?/create" use:enhance class="add">
 	<input type="text" name="text" placeholder="What do you need to do?" required />
@@ -38,4 +38,4 @@
 	</ul>
 {/if}
 
-<p><a href="/done">See done todos →</a></p>
+<p class="page-link"><a href="/done">See completed tasks</a></p>

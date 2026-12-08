@@ -8,7 +8,10 @@
 	<title>Edit Todo</title>
 </svelte:head>
 
-<h2>{data.todo.done ? 'Done Todo' : 'Todo'}</h2>
+<h2>
+	Todo
+	{#if data.todo.done}<span class="badge">✔ Done</span>{/if}
+</h2>
 
 <form method="POST" action="?/save" use:enhance>
 	<textarea name="text" rows="8" required value={data.todo.text}></textarea>
@@ -16,7 +19,7 @@
 	<div class="buttons">
 		<button type="submit">Save</button>
 		{#if !data.todo.done}
-			<button type="submit" formaction="?/done">Mark as done</button>
+			<button type="submit" formaction="?/done" class="secondary">Mark as done</button>
 		{/if}
 	</div>
 </form>
@@ -28,4 +31,4 @@
 	<p class="error">{form.error}</p>
 {/if}
 
-<p><a href="/todos">← Back to my todos</a></p>
+<p class="page-link"><a href="/todos">Back to my todos</a></p>

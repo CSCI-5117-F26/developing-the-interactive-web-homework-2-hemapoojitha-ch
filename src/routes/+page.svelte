@@ -10,11 +10,11 @@
 </script>
 
 <svelte:head>
-	<title>#To-Do App</title>
+	<title>CheckIt</title>
 </svelte:head>
 
-<main>
-	<h1>#To-Do App</h1>
+<main class="card splash">
+	<h1>CheckIt</h1>
 	<p>Keeps track of everything you need to get done!!</p>
 	<button onclick={login} disabled={loading}>
 		{loading ? 'Redirecting…' : 'Sign in with GitHub'}
