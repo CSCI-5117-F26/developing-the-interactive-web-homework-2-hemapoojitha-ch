@@ -10,7 +10,7 @@
 </script>
 
 <svelte:head>
-	<title>CheckIt</title>
+	<title>Check-it</title>
 </svelte:head>
 
 <div class="splash-bg">
@@ -18,7 +18,7 @@
 		<!-- Wow, Just realised could be found in Windows emoji panel :( -->
 		<!-- ✓ check mark (Unicode U+2713), copied from namecheap.com -->
 		<div class="logo-mark big">✓</div>
-		<h1>CheckIt</h1>
+		<h1>Check-it</h1>
 		<p>Keeps track of everything you need to get done!!</p>
 		<button onclick={login} disabled={loading} class="github">
 			<!-- adding github logo -->

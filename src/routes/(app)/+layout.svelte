@@ -15,7 +15,7 @@
 <header class="topbar">
 	<nav>
 	<!-- adding check mark as logo for the app -->
-		<span class="logo"><span class="logo-mark">✓</span> CheckIt</span>
+		<span class="logo"><span class="logo-mark">✓</span> Check-it</span>
 		<a href="/todos" class:active={page.url.pathname.startsWith('/todos')}>Todos</a>
 		<a href="/done" class:active={page.url.pathname.startsWith('/done')}>Done</a>
 		<span class="user">
