@@ -204,6 +204,20 @@ textarea:focus {
 	box-shadow: 0 0 0 3px var(--blue-light);
 }
 
+/* categories row */
+.categories {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+	margin-bottom: 1rem;
+}
+
+.categories button {
+	padding: 0 0.4rem;
+	font-size: 0.8rem;
+}
+
 /* Add todo*/
 .add {
 	display: flex;

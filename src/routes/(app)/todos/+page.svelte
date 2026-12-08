@@ -10,6 +10,27 @@
 
 <h2>My Todos <span class="count">{data.todos.length}</span></h2>
 
+<!-- categories  -->
+<div class="categories">
+	<a href="/todos">All</a>
+	{#each data.categories as cat (cat.id)}
+		<a href="/todos/{cat.id}">{cat.name}</a>
+		<form method="POST" action="?/deleteCategory" use:enhance>
+			<input type="hidden" name="id" value={cat.id} />
+			<button type="submit" class="secondary" title="Delete category">x</button>
+		</form>
+	{/each}
+</div>
+
+<!-- add a category -->
+<form method="POST" action="?/createCategory" use:enhance class="add">
+	<input type="text" name="name" placeholder="New category" maxlength="50" required />
+	<button type="submit" class="secondary">Add category</button>
+</form>
+{#if form?.categoryError}
+	<p class="error">{form.categoryError}</p>
+{/if}
+
 <form method="POST" action="?/create" use:enhance class="add">
 	<input type="text" name="text" placeholder="What do you need to do?" required />
 	<button type="submit">Add</button>
@@ -20,7 +41,6 @@
 
 {#if data.todos.length === 0}
 	<div class="empty">
-	<!-- ☑ from namecheap.com -->
 		<div class="empty-icon">☑</div>
 		<p class="empty-title">All caught up!</p>
 	</div>

@@ -15,7 +15,8 @@
 
 <div class="splash-bg">
 	<main class="card splash">
-		<!-- ✓ from namecheap.com -->
+		<!-- Wow, Just realised could be found in Windows emoji panel :( -->
+		<!-- ✓ check mark (Unicode U+2713), copied from namecheap.com -->
 		<div class="logo-mark big">✓</div>
 		<h1>CheckIt</h1>
 		<p>Keeps track of everything you need to get done!!</p>
