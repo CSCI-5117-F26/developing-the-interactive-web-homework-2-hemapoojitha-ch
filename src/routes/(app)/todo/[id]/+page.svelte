@@ -13,8 +13,25 @@
 	{#if data.todo.done}<span class="badge">✔ Done</span>{/if}
 </h2>
 
-<form method="POST" action="?/save" use:enhance>
-	<textarea name="text" rows="8" required value={data.todo.text}></textarea>
+<form
+	method="POST"
+	action="?/save"
+	use:enhance={() => {
+		return ({ update }) => update({ reset: false });
+	}}
+>
+	<textarea name="text" rows="8" maxlength="5000" required value={data.todo.text}></textarea>
+
+	<!-- category dropdown -->
+	<label class="cat-select">
+		Category
+		<select name="category" value={data.todo.categoryId ?? ''}>
+			<option value="">No category</option>
+			{#each data.categories as cat (cat.id)}
+				<option value={cat.id}>{cat.name}</option>
+			{/each}
+		</select>
+	</label>
 
 	<div class="buttons">
 		<button type="submit">Save</button>
