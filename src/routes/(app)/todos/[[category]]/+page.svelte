@@ -14,22 +14,25 @@
 	<span class="count">{data.todos.length}</span>
 </h2>
 
+<!-- categories as pills -->
 <div class="categories">
-	<a href="/todos" class:active={!data.category}>All</a>
+	<a href="/todos" class="pill" class:active={!data.category}>All</a>
 	{#each data.categories as cat (cat.id)}
-		<a href="/todos/{cat.id}" class:active={data.category?.id === cat.id}>{cat.name}</a>
-		<form method="POST" action="?/deleteCategory" use:enhance>
-			<input type="hidden" name="id" value={cat.id} />
-			<button type="submit" class="secondary" title="Delete category">x</button>
-		</form>
+		<span class="pill" class:active={data.category?.id === cat.id}>
+			<a href="/todos/{cat.id}">{cat.name}</a>
+			<form method="POST" action="?/deleteCategory" use:enhance>
+				<input type="hidden" name="id" value={cat.id} />
+				<button type="submit" class="x" title="Delete category">×</button>
+			</form>
+		</span>
 	{/each}
-</div>
 
-<!-- add a category -->
-<form method="POST" action="?/createCategory" use:enhance class="add">
-	<input type="text" name="name" placeholder="New category" maxlength="50" required />
-	<button type="submit" class="secondary">Add category</button>
-</form>
+	<!-- add a category -->
+	<form method="POST" action="?/createCategory" use:enhance class="new-cat">
+		<input type="text" name="name" placeholder="New category" maxlength="50" required />
+		<button type="submit" title="Add category">+</button>
+	</form>
+</div>
 {#if form?.categoryError}
 	<p class="error">{form.categoryError}</p>
 {/if}

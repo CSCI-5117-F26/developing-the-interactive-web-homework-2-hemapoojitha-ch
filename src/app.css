@@ -210,17 +210,72 @@ textarea:focus {
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 0.5rem;
+	padding-bottom: 1rem;
 	margin-bottom: 1rem;
+	border-bottom: 1px solid var(--border);
 }
 
-.categories a.active {
-	font-weight: 700;
-	text-decoration: underline;
+/* one category */
+.pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3rem;
+	padding: 0.25rem 0.85rem;
+	border-radius: 999px;
+	background: var(--blue-light);
+	color: var(--blue-dark);
+	font-size: 0.9rem;
 }
 
-.categories button {
-	padding: 0 0.4rem;
-	font-size: 0.8rem;
+.pill a {
+	color: inherit;
+}
+
+a.pill:hover,
+.pill a:hover {
+	text-decoration: none;
+}
+
+/* active category */
+.pill.active {
+	background: var(--blue);
+	color: white;
+}
+
+.pill form {
+	display: flex;
+}
+
+button.x {
+	padding: 0;
+	border: none;
+	background: transparent;
+	color: inherit;
+	font-size: 1rem;
+	line-height: 1;
+	opacity: 0.5;
+}
+
+button.x:hover {
+	background: transparent;
+	opacity: 1;
+}
+
+/* new category input */
+.new-cat {
+	display: flex;
+	gap: 0.3rem;
+}
+
+.new-cat input[type='text'] {
+	width: 9rem;
+	padding: 0.25rem 0.6rem;
+	font-size: 0.9rem;
+}
+
+.new-cat button {
+	padding: 0.25rem 0.7rem;
+	font-size: 0.9rem;
 }
 
 /* Add todo*/
