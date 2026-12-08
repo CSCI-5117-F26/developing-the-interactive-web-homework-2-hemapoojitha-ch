@@ -231,6 +231,18 @@ textarea:focus {
 	color: inherit;
 }
 
+.pill a,
+a.pill {
+	max-width: 12rem;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+a.pill {
+	display: inline-block;
+}
+
 a.pill:hover,
 .pill a:hover {
 	text-decoration: none;
@@ -373,6 +385,13 @@ button.undo:hover {
 	border-color: var(--blue);
 }
 
+/* delete button */
+button.delete:hover {
+	background: #fee2e2;
+	color: var(--red);
+	border-color: var(--red);
+}
+
 /* edit page */
 textarea {
 	width: 100%;
@@ -501,4 +520,52 @@ button.github:hover {
 	font-size: 3.5rem;
 	color: var(--blue);
 	margin-bottom: 0;
+}
+
+/* category dropdown */
+.cat-select {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin-top: 0.75rem;
+	color: var(--muted);
+	font-size: 0.95rem;
+}
+
+.cat-select select {
+	font: inherit;
+	color: var(--text);
+	padding: 0.4rem 0.6rem;
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	background: white;
+}
+
+/* category tag on row */
+.tag {
+	flex-shrink: 0;
+	max-width: 8rem;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	padding: 0.05rem 0.6rem;
+	border-radius: 999px;
+	background: var(--bg);
+	border: 1px solid var(--border);
+	color: var(--muted);
+	font-size: 0.8rem;
+}
+
+.sub-title {
+	margin: 0;
+	color: var(--muted);
+	font-size: 0.85rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+}
+
+/* long names wrap */
+.cat-title {
+	overflow-wrap: anywhere;
 }

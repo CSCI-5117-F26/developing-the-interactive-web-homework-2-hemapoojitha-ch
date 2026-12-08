@@ -2,24 +2,28 @@
 	import { enhance } from '$app/forms';
 
 	let { data, form } = $props();
+
+	let catNames = $derived(Object.fromEntries(data.categories.map((c) => [c.id, c.name])));
 </script>
 
 <svelte:head>
-	<title>My Todos</title>
+	<title>My Todos{data.category ? ` - ${data.category.name}` : ''}</title>
 </svelte:head>
 
-<!-- shows category name -->
-<h2>
-	My Todos{#if data.category} / {data.category.name}{/if}
-	<span class="count">{data.todos.length}</span>
-</h2>
+<!-- cat name in the heading -->
+{#if data.category}
+	<p class="sub-title">My Todos</p>
+	<h2 class="cat-title">{data.category.name} <span class="count">{data.todos.length}</span></h2>
+{:else}
+	<h2>My Todos <span class="count">{data.todos.length}</span></h2>
+{/if}
 
 <!-- categories as pills -->
 <div class="categories">
 	<a href="/todos" class="pill" class:active={!data.category}>All</a>
 	{#each data.categories as cat (cat.id)}
 		<span class="pill" class:active={data.category?.id === cat.id}>
-			<a href="/todos/{cat.id}">{cat.name}</a>
+			<a href="/todos/{cat.id}" title={cat.name}>{cat.name}</a>
 			<form method="POST" action="?/deleteCategory" use:enhance>
 				<input type="hidden" name="id" value={cat.id} />
 				<button type="submit" class="x" title="Delete category">×</button>
@@ -38,7 +42,7 @@
 {/if}
 
 <form method="POST" action="?/create" use:enhance class="add">
-	<input type="text" name="text" placeholder="What do you need to do?" required />
+	<input type="text" name="text" placeholder="What do you need to do?" maxlength="5000" required />
 	<button type="submit">Add</button>
 </form>
 {#if form?.error}
@@ -63,9 +67,16 @@
 					/>
 				</form>
 				<a href="/todo/{todo.id}" class="preview">{todo.text}</a>
+				<!-- category tag -->
+				{#if !data.category && todo.categoryId && catNames[todo.categoryId]}
+					<span class="tag" title={catNames[todo.categoryId]}>{catNames[todo.categoryId]}</span>
+				{/if}
 			</li>
 		{/each}
 	</ul>
 {/if}
 
-<p class="page-link"><a href="/done">See completed tasks</a></p>
+<!-- completed tasks -->
+<p class="page-link">
+	<a href={data.category ? `/done/${data.category.id}` : '/done'}>See completed tasks</a>
+</p>
