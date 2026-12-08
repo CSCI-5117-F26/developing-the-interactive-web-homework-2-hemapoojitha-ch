@@ -8,13 +8,16 @@
 	<title>My Todos</title>
 </svelte:head>
 
-<h2>My Todos <span class="count">{data.todos.length}</span></h2>
+<!-- shows category name -->
+<h2>
+	My Todos{#if data.category} / {data.category.name}{/if}
+	<span class="count">{data.todos.length}</span>
+</h2>
 
-<!-- categories  -->
 <div class="categories">
-	<a href="/todos">All</a>
+	<a href="/todos" class:active={!data.category}>All</a>
 	{#each data.categories as cat (cat.id)}
-		<a href="/todos/{cat.id}">{cat.name}</a>
+		<a href="/todos/{cat.id}" class:active={data.category?.id === cat.id}>{cat.name}</a>
 		<form method="POST" action="?/deleteCategory" use:enhance>
 			<input type="hidden" name="id" value={cat.id} />
 			<button type="submit" class="secondary" title="Delete category">x</button>

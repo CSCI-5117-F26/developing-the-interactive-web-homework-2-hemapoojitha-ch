@@ -213,6 +213,11 @@ textarea:focus {
 	margin-bottom: 1rem;
 }
 
+.categories a.active {
+	font-weight: 700;
+	text-decoration: underline;
+}
+
 .categories button {
 	padding: 0 0.4rem;
 	font-size: 0.8rem;
