@@ -1,11 +1,40 @@
 <script>
 	import { authClient } from '#lib/auth-client.js';
+	import { goto, invalidateAll } from '$app/navigation';
 
 	let loading = $state(false);
 
+	// github sign in
 	async function login() {
 		loading = true;
 		await authClient.signIn.social({ provider: 'github', callbackURL: '/todos' });
+	}
+
+	// email + password sign in
+	let signingUp = $state(false); 
+	let name = $state('');
+	let email = $state('');
+	let password = $state('');
+	let error = $state('');
+
+	/** @param {SubmitEvent} e */
+	async function submit(e) {
+		e.preventDefault();
+		loading = true;
+		error = '';
+
+		const result = signingUp
+			? await authClient.signUp.email({ name, email, password })
+			: await authClient.signIn.email({ email, password });
+
+		if (result.error) {
+			error = result.error.message ?? 'Something went wrong. Try again.';
+			loading = false;
+			return;
+		}
+		// logged in -> go to todos
+		await invalidateAll();
+		goto('/todos');
 	}
 </script>
 
@@ -28,5 +57,28 @@
 			</svg>
 			{loading ? 'Redirecting…' : 'Sign in with GitHub'}
 		</button>
+
+		<div class="or">or</div>
+
+		<form class="auth-form" onsubmit={submit}>
+			{#if signingUp}
+				<input type="text" placeholder="Name" bind:value={name} required />
+			{/if}
+			<input type="email" placeholder="Email" bind:value={email} required />
+			<input type="password" placeholder="Password (8+ characters)" bind:value={password} minlength="8" required />
+			<button type="submit" disabled={loading}>{signingUp ? 'Create account' : 'Sign in'}</button>
+		</form>
+
+		{#if error}
+			<p class="auth-error">{error}</p>
+		{/if}
+
+		<!-- sign in and create account -->
+		<p class="switch">
+			{signingUp ? 'Already have an account?' : 'New here?'}
+			<button type="button" class="link" onclick={() => { signingUp = !signingUp; error = ''; }}>
+				{signingUp ? 'Sign in' : 'Create account'}
+			</button>
+		</p>
 	</main>
 </div>

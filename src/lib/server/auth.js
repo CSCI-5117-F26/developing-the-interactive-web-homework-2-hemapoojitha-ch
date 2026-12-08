@@ -15,6 +15,8 @@ export const auth = betterAuth({
 	baseURL: BETTER_AUTH_URL,
 	// BetterAuth stores `user`, `account` and `session` collections in homework2(db)
 	database: mongodbAdapter(db, { client }),
+	// sign up and sign in with name, email and password
+	emailAndPassword: { enabled: true },
 	socialProviders: {
 		github: {
 			clientId: GITHUB_CLIENT_ID,
