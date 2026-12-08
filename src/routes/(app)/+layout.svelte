@@ -14,10 +14,16 @@
 
 <header class="topbar">
 	<nav>
-		<span class="logo">CheckIt</span>
+	<!-- adding check mark as logo for the app -->
+		<span class="logo"><span class="logo-mark">✓</span> CheckIt</span>
 		<a href="/todos" class:active={page.url.pathname.startsWith('/todos')}>Todos</a>
 		<a href="/done" class:active={page.url.pathname.startsWith('/done')}>Done</a>
-		<span class="user">{data.user.name ?? data.user.email}</span>
+		<span class="user">
+			{#if data.user.image}
+				<img src={data.user.image} alt="" class="avatar" />
+			{/if}
+			{data.user.name ?? data.user.email}
+		</span>
 		<button class="logout" onclick={logout}>Log out</button>
 	</nav>
 </header>

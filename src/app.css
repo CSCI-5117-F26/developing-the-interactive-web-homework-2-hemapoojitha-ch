@@ -60,6 +60,31 @@ a:hover {
 	font-weight: 700;
 	font-size: 1.1rem;
 	margin-right: 0.5rem;
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+/* blue tick mark as logo */
+.logo-mark {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 26px;
+	height: 26px;
+	border-radius: 7px;
+	background: var(--blue);
+	color: white;
+	font-size: 0.95rem;
+	font-weight: 700;
+}
+
+.logo-mark.big {
+	width: 52px;
+	height: 52px;
+	border-radius: 14px;
+	font-size: 1.8rem;
+	margin-bottom: 1rem;
 }
 
 .topbar a {
@@ -86,7 +111,19 @@ a:hover {
 	margin-left: auto;
 	color: #cbd5e1;
 	font-size: 0.9rem;
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
 }
+
+/* github image */
+.avatar {
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+	border: 2px solid #475569;
+}
+
 
 /* Card */
 
