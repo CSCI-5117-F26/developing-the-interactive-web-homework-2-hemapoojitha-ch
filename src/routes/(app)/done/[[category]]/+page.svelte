@@ -6,9 +6,10 @@
 	// cat id -> name for each row
 	let catNames = $derived(Object.fromEntries(data.categories.map((c) => [c.id, c.name])));
 
-	/** @param {SubmitEvent} e */
-	function confirmDelete(e) {
-		if (!confirm('Delete this task?')) e.preventDefault();
+	// delete and cancel
+	/** @param {{ cancel: () => void }} opts */
+	function confirmDelete({ cancel }) {
+		if (!confirm('Delete this task?')) cancel();
 	}
 </script>
 
@@ -53,7 +54,7 @@
 					<button type="submit" class="undo" title="Mark as not done">Undo</button>
 				</form>
 				<!-- delete button -->
-				<form method="POST" action="?/delete" use:enhance onsubmit={confirmDelete}>
+				<form method="POST" action="?/delete" use:enhance={confirmDelete}>
 					<input type="hidden" name="id" value={todo.id} />
 					<button type="submit" class="undo delete" title="Delete task">Delete</button>
 				</form>

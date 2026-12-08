@@ -4,6 +4,12 @@
 	let { data, form } = $props();
 
 	let catNames = $derived(Object.fromEntries(data.categories.map((c) => [c.id, c.name])));
+
+	// deleting a category
+	/** @param {{ cancel: () => void }} opts */
+	function confirmDeleteCategory({ cancel }) {
+		if (!confirm('Delete this category? Its todos will stay.')) cancel();
+	}
 </script>
 
 <svelte:head>
@@ -24,7 +30,7 @@
 	{#each data.categories as cat (cat.id)}
 		<span class="pill" class:active={data.category?.id === cat.id}>
 			<a href="/todos/{cat.id}" title={cat.name}>{cat.name}</a>
-			<form method="POST" action="?/deleteCategory" use:enhance>
+			<form method="POST" action="?/deleteCategory" use:enhance={confirmDeleteCategory}>
 				<input type="hidden" name="id" value={cat.id} />
 				<button type="submit" class="x" title="Delete category">×</button>
 			</form>

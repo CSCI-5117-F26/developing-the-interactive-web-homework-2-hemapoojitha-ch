@@ -66,7 +66,9 @@
 			{/if}
 			<input type="email" placeholder="Email" bind:value={email} required />
 			<input type="password" placeholder="Password (8+ characters)" bind:value={password} minlength="8" required />
-			<button type="submit" disabled={loading}>{signingUp ? 'Create account' : 'Sign in'}</button>
+			<button type="submit" disabled={loading}>
+				{loading ? 'Please wait…' : signingUp ? 'Create account' : 'Sign in'}
+			</button>
 		</form>
 
 		{#if error}
