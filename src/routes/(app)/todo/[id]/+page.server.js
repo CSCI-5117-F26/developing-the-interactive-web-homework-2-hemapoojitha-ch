@@ -26,5 +26,10 @@ export const actions = {
 	done: async ({ locals, params }) => {
 		await setTodoDone(getUserId(locals), params.id, true);
 		redirect(303, '/todos');
+	},
+
+	// mark as not done
+	notDone: async ({ locals, params }) => {
+		await setTodoDone(getUserId(locals), params.id, false);
 	}
 };

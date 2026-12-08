@@ -18,15 +18,18 @@
 
 	<div class="buttons">
 		<button type="submit">Save</button>
-		{#if !data.todo.done}
+		{#if data.todo.done}
+			<button type="submit" formaction="?/notDone" class="secondary">Mark as not done</button>
+		{:else}
 			<button type="submit" formaction="?/done" class="secondary">Mark as done</button>
+		{/if}
+
+		{#if form?.saved}
+			<span class="saved">✓ Saved</span>
 		{/if}
 	</div>
 </form>
 
-{#if form?.saved}
-	<p class="saved">Saved!</p>
-{/if}
 {#if form?.error}
 	<p class="error">{form.error}</p>
 {/if}
