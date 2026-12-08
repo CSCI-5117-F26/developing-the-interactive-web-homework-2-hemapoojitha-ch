@@ -8,7 +8,7 @@
 	<title>My Todos</title>
 </svelte:head>
 
-<h2>My Todos <span class="count">({data.todos.length})</span></h2>
+<h2>My Todos <span class="count">{data.todos.length}</span></h2>
 
 <form method="POST" action="?/create" use:enhance class="add">
 	<input type="text" name="text" placeholder="What do you need to do?" required />
@@ -19,7 +19,11 @@
 {/if}
 
 {#if data.todos.length === 0}
-	<p class="empty">Nothing to do right now!</p>
+	<div class="empty">
+	<!-- ☑ from namecheap.com -->
+		<div class="empty-icon">☑</div>
+		<p class="empty-title">All caught up!</p>
+	</div>
 {:else}
 	<ul class="list">
 		{#each data.todos as todo (todo.id)}
