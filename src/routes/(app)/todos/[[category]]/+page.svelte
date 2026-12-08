@@ -58,6 +58,7 @@
 
 <form method="POST" action="?/create" use:enhance class="add">
 	<!-- autofocus -->
+	<!-- svelte-ignore a11y_autofocus -->
 	<input autofocus type="text" name="text" placeholder="What do you need to do?" maxlength="5000" required />
 	<button type="submit">Add</button>
 </form>
