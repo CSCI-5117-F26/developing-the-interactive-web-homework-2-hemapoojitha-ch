@@ -44,9 +44,6 @@
 			<button type="submit" formaction="?/done" class="secondary">Mark as done</button>
 		{/if}
 
-		{#if form?.saved}
-			<span class="saved">✓ Saved</span>
-		{/if}
 	</div>
 </form>
 

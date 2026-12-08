@@ -36,12 +36,28 @@ async function saveForm(userId, id, form) {
 	return null;
 }
 
+// page to go back to /todos or /done
+/**
+ * @param {boolean} done
+ * @param {FormData} form
+ */
+function backTo(done, form) {
+	const category = String(form.get('category') ?? '');
+	const page = done ? '/done' : '/todos';
+	return category ? `${page}/${category}` : page;
+}
+
 /** @type {import('./$types').Actions} */
 export const actions = {
+	// save 
 	save: async ({ request, locals, params }) => {
-		const err = await saveForm(getUserId(locals), params.id, await request.formData());
+		const userId = getUserId(locals);
+		const form = await request.formData();
+		const err = await saveForm(userId, params.id, form);
 		if (err) return fail(400, { error: err });
-		return { saved: true };
+
+		const todo = await getTodo(userId, params.id);
+		redirect(303, backTo(todo?.done ?? false, form));
 	},
 
 	// mark as done should save edits too
@@ -52,17 +68,17 @@ export const actions = {
 		if (err) return fail(400, { error: err });
 
 		await setTodoDone(userId, params.id, true);
-		const category = String(form.get('category') ?? '');
-		redirect(303, category ? `/todos/${category}` : '/todos');
+		redirect(303, backTo(false, form));
 	},
 
 	// mark as not done 
 	notDone: async ({ request, locals, params }) => {
 		const userId = getUserId(locals);
-		const err = await saveForm(userId, params.id, await request.formData());
+		const form = await request.formData();
+		const err = await saveForm(userId, params.id, form);
 		if (err) return fail(400, { error: err });
 
 		await setTodoDone(userId, params.id, false);
-		return { saved: true };
+		redirect(303, backTo(false, form));
 	}
 };
