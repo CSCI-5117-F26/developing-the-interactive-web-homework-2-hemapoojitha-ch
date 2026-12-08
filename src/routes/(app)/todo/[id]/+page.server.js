@@ -21,30 +21,48 @@ export async function load({ locals, params }) {
 	return { todo, categories };
 }
 
+// saves text and category from the form 
+/**
+ * @param {string} userId
+ * @param {string} id
+ * @param {FormData} form
+ */
+async function saveForm(userId, id, form) {
+	const ok = await updateTodoText(userId, id, form.get('text'));
+	if (!ok) return "Couldn't save. The todo can't be empty.";
+
+	const catOk = await setTodoCategory(userId, id, String(form.get('category') ?? ''));
+	if (!catOk) return "Couldn't save. That category doesn't exist anymore.";
+	return null;
+}
+
 /** @type {import('./$types').Actions} */
 export const actions = {
 	save: async ({ request, locals, params }) => {
-		const userId = getUserId(locals);
-		const form = await request.formData();
-		const ok = await updateTodoText(userId, params.id, form.get('text'));
-		if (!ok) {
-			return fail(400, { error: "Couldn't save. The todo can't be empty." });
-		}
-
-		const catOk = await setTodoCategory(userId, params.id, String(form.get('category') ?? ''));
-		if (!catOk) {
-			return fail(400, { error: "Couldn't save. That category doesn't exist anymore." });
-		}
+		const err = await saveForm(getUserId(locals), params.id, await request.formData());
+		if (err) return fail(400, { error: err });
 		return { saved: true };
 	},
 
-	done: async ({ locals, params }) => {
-		await setTodoDone(getUserId(locals), params.id, true);
-		redirect(303, '/todos');
+	// mark as done should save edits too
+	done: async ({ request, locals, params }) => {
+		const userId = getUserId(locals);
+		const form = await request.formData();
+		const err = await saveForm(userId, params.id, form);
+		if (err) return fail(400, { error: err });
+
+		await setTodoDone(userId, params.id, true);
+		const category = String(form.get('category') ?? '');
+		redirect(303, category ? `/todos/${category}` : '/todos');
 	},
 
-	// mark as not done
-	notDone: async ({ locals, params }) => {
-		await setTodoDone(getUserId(locals), params.id, false);
+	// mark as not done 
+	notDone: async ({ request, locals, params }) => {
+		const userId = getUserId(locals);
+		const err = await saveForm(userId, params.id, await request.formData());
+		if (err) return fail(400, { error: err });
+
+		await setTodoDone(userId, params.id, false);
+		return { saved: true };
 	}
 };

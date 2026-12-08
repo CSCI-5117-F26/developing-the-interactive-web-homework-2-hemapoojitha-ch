@@ -2,6 +2,9 @@
 	import { enhance } from '$app/forms';
 
 	let { data, form } = $props();
+
+	let cat = $derived(data.todo.categoryId);
+	let todosLink = $derived(cat ? `/todos/${cat}` : '/todos');
 </script>
 
 <svelte:head>
@@ -51,4 +54,4 @@
 	<p class="error">{form.error}</p>
 {/if}
 
-<p class="page-link"><a href="/todos">Back to my todos</a></p>
+<p class="page-link"><a href={todosLink}>Back to my todos</a></p>

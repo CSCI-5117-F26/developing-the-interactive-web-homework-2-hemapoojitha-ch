@@ -317,6 +317,10 @@ button.x:hover {
 	border-radius: 6px;
 }
 
+.list li:last-child {
+	border-bottom: none;
+}
+
 .list li:hover {
 	background: var(--bg);
 }
