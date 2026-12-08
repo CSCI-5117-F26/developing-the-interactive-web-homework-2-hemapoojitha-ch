@@ -52,6 +52,8 @@ export const actions = {
 		if (!id) {
 			return fail(400, { categoryError: 'That category is empty or already exists.' });
 		}
+		// go to the new category page
+		redirect(303, `/todos/${id}`);
 	},
 
 	// x -> todos in it stays, they lose the category

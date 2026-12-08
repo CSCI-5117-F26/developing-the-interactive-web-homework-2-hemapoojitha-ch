@@ -38,7 +38,16 @@
 	{/each}
 
 	<!-- add a category -->
-	<form method="POST" action="?/createCategory" use:enhance class="new-cat">
+	<!-- redirect -->
+	<form
+		method="POST"
+		action="?/createCategory"
+		class="new-cat"
+		use:enhance={({ formElement }) => async ({ result, update }) => {
+			if (result.type === 'redirect') formElement.reset();
+			await update();
+		}}
+	>
 		<input type="text" name="name" placeholder="New category" maxlength="50" required />
 		<button type="submit" title="Add category">+</button>
 	</form>
@@ -48,7 +57,8 @@
 {/if}
 
 <form method="POST" action="?/create" use:enhance class="add">
-	<input type="text" name="text" placeholder="What do you need to do?" maxlength="5000" required />
+	<!-- autofocus -->
+	<input autofocus type="text" name="text" placeholder="What do you need to do?" maxlength="5000" required />
 	<button type="submit">Add</button>
 </form>
 {#if form?.error}

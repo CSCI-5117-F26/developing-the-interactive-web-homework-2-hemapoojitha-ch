@@ -638,3 +638,40 @@ button.link:hover {
 .cat-title {
 	overflow-wrap: anywhere;
 }
+
+/* done page hover */
+.list.done li button.undo {
+	opacity: 0.45;
+	transition: opacity 0.15s;
+}
+
+.list.done li:hover button.undo,
+.list.done li button.undo:focus-visible {
+	opacity: 1;
+}
+
+/* keyboard focus-blue rings */
+button:focus-visible,
+a:focus-visible,
+input[type='checkbox']:focus-visible {
+	outline: 2px solid var(--blue);
+	outline-offset: 2px;
+}
+
+/* small screens */
+@media (max-width: 600px) {
+	.topbar nav {
+		flex-wrap: wrap;
+		gap: 0.75rem;
+	}
+
+	.card {
+		margin: 1rem 0.5rem;
+		padding: 1.25rem 1rem;
+	}
+
+	.splash,
+	.error-page {
+		margin-top: 2rem;
+	}
+}
