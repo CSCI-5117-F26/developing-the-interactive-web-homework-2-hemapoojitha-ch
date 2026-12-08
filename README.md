@@ -3,20 +3,21 @@
 
 Instructions can be [found on canvas](https://canvas.umn.edu/courses/579310/pages/homework-2)
 
-Please fill out all of the following sections to help us grade your submission:
+<!--Please fill out all of the following sections to help us grade your submission:-->
 
-## Student (to be completed individually)
+## Student
 
-* First Last, x500@umn.edu
+* Hema Poojitha Chandu, chand968@umn.edu
 
-## Link to Site
+## Link to Site 
+**Check-it**   
 
-<https://TODO.com/>
+<https://developing-the-interactive-web-home-eta.vercel.app>
 
 ## Challenge Task
 
-* I started the challenge task: [yes/no]
-* I completed the challenge task: [yes/no]
+* I started the challenge task: [yes]
+* I completed the challenge task: [yes]
 
 
 ## Any Extra Notes?
