@@ -10,7 +10,7 @@ Instructions can be [found on canvas](https://canvas.umn.edu/courses/579310/page
 * Hema Poojitha Chandu, chand968@umn.edu
 
 ## Link to Site 
-**Check-it**   
+**Check-it** : Personal To-do List 
 
 <https://developing-the-interactive-web-home-eta.vercel.app>
 
@@ -22,4 +22,5 @@ Instructions can be [found on canvas](https://canvas.umn.edu/courses/579310/page
 
 ## Any Extra Notes?
 
-Fill in this with anything else you would like us to know about your submission.
+- `/done` has Undo (mark as not done) and Delete buttons for each to-do, with a confirm before deleting.
+- On `/todos` and `/done` (All view), each to-do shows a small tag with its category.
